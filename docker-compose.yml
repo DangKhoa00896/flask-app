@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    container_name: flask_web
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./:/app
+    environment:
+      REDIS_HOST: redis
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:alpine
+    container_name: flask_redis
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
